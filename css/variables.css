@@ -1,0 +1,48 @@
+:root {
+
+    /* Colors */
+
+    --primary: #4F46E5;
+    --primary-light: #6366F1;
+
+    --success: #22C55E;
+    --danger: #EF4444;
+    --warning: #F59E0B;
+
+    --background: #F8FAFC;
+    --card: #FFFFFF;
+
+    --text: #0F172A;
+    --text-light: #64748B;
+
+    --border: #E2E8F0;
+
+    /* Shadow */
+
+    --shadow:
+        0 10px 30px rgba(15, 23, 42, .08);
+
+    /* Radius */
+    --radius-sm:10px;
+
+    --radius-lg:12px;
+
+    --radius-md:14px;
+
+    --radius: 18px;
+
+    /* Transition */
+    --transition:.3s ease;
+
+    /* Container */
+    --max-width: 1200px;
+
+    /* Shadow Hover */
+    --shadow-hover:
+       0 18px 40px rgba(15,23,42,.12);
+
+
+
+
+   
+}

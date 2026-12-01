@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+       name="description"
+       content="Triumph Finance is a personal finance tracker that helps you manage income, expenses, monthly budgets, savings, and financial statistics.">
+
+    <!-- Title -->
+    <title>Triumph Finance | Personal Finance Tracker</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+<!-- =========================
+        HEADER
+========================= -->
+
+<header class="header">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-wallet"></i>
+
+        <div>
+
+            <h2>Triumph Finance</h2>
+
+            <p>Personal Finance Tracker</p>
+
+        </div>
+
+    </div>
+
+    <button
+        type="button"
+        class="menu-btn"
+        id="menu-btn"
+        aria-label="Toggle navigation menu"
+        aria-controls="nav"
+        aria-expanded="false">
+
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+
+    <nav
+       class="nav"
+       id="nav"
+       aria-label="Main navigation">
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="#dashboard" class="active">Dashboard</a>
+            </li>
+
+            <li>
+                <a href="#transactions">Transactions</a>
+            </li>
+
+            <li>
+                <a href="#statistics">Statistics</a>
+            </li>
+
+            <li>
+                <a href="#settings" id="settings-link">Settings</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <button
+        type="button"
+        class="theme-btn"
+        id="theme-btn"
+        aria-label="Toggle dark mode">
+
+        <i class="fa-solid fa-moon"></i>
+
+    </button>
+
+</header>
+    <!-- =========================
+            MAIN
+    ========================== -->
+
+    <main class="container" id="dashboard">
+
+        <!-- Greeting -->
+
+        <section class="welcome">
+
+            <h1>
+
+                Welcome back,
+
+                <span>Triumph Ofuru</span>
+
+            </h1>
+
+            <p>
+
+                Take control of your money and monitor your finances in one place.
+
+            </p>
+
+        </section>
+
+        <!-- Summary Cards -->
+
+        <section class="summary">
+
+            <div class="card balance-card">
+
+                <i class="fa-solid fa-wallet"></i>
+
+                <h3>Current Balance</h3>
+
+                <h2 id="balance">
+
+                    ₦0.00
+
+                </h2>
+
+            </div>
+
+            <div class="card income-card">
+
+                <i class="fa-solid fa-arrow-trend-up"></i>
+
+                <h3>Total Income</h3>
+
+                <h2 id="income">
+
+                    ₦0.00
+
+                </h2>
+
+            </div>
+
+            <div class="card expense-card">
+
+                <i class="fa-solid fa-arrow-trend-down"></i>
+
+                <h3>Total Expenses</h3>
+
+                <h2 id="expense">
+
+                    ₦0.00
+
+                </h2>
+
+            </div>
+
+            <div class="card savings-card">
+
+                <i class="fa-solid fa-piggy-bank"></i>
+
+                <h3>Savings</h3>
+
+                <h2 id="savings">
+
+                    ₦0.00
+
+                </h2>
+
+            </div>
+
+        </section>
+
+
+
+
+        <!-- Monthly Analytics -->
+
+<section class="analytics budget-card">
+
+    <h2>Monthly Analytics</h2>
+
+    <div class="analytics-grid">
+
+        <div class="analytics-card budget-card">
+
+            <span>This Month Income</span>
+
+            <h3 id="month-income">₦0.00</h3>
+
+        </div>
+
+        <div class="analytics-card budget-card">
+
+            <span>This Month Expense</span>
+
+            <h3 id="month-expense">₦0.00</h3>
+
+        </div>
+
+        <div class="analytics-card budget-card">
+
+            <span>This Month Savings</span>
+
+            <h3 id="month-savings">₦0.00</h3>
+
+        </div>
+
+        <div class="analytics-card">
+
+            <span>Transactions</span>
+
+            <h3 id="month-count">0</h3>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+        Budget Planner
+========================= -->
+
+<section class="budget-section">
+
+    <h2>Monthly Budget Planner</h2>
+
+    <form id="budget-form">
+
+        <div class="form-group">
+
+            <label for="budget-category">
+                Category
+            </label>
+
+            <select id="budget-category">
+
+                <option>Food</option>
+                <option>Transport</option>
+                <option>Shopping</option>
+                <option>Bills</option>
+                <option>Entertainment</option>
+                <option>Health</option>
+                <option>Business</option>
+                <option>Others</option>
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="budget-amount">
+                Budget Amount
+            </label>
+
+          
+              <input
+                type="number"
+                id="budget-amount"
+                placeholder="Enter budget"
+                min="1"
+                step="any"
+                required>
+        </div>
+
+        <button
+            type="submit"
+            class="add-btn">
+
+            Save Budget
+
+        </button>
+
+    </form>
+
+    <div
+        id="budget-list"
+        class="budget-list">
+
+    </div>
+
+</section>
+
+
+
+
+
+
+<!-- =========================
+        Statistics
+========================= -->
+
+<section class="statistics" id="statistics">
+
+    <h2>Financial Statistics</h2>
+
+    <div class="statistics-grid">
+
+        <div class="stat-card">
+
+            <span>Total Transactions</span>
+
+            <h3 id="total-transactions">0</h3>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span>Average Income</span>
+
+            <h3 id="average-income">₦0.00</h3>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span>Average Expense</span>
+
+            <h3 id="average-expense">₦0.00</h3>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span>Highest Expense</span>
+
+            <h3 id="highest-expense">₦0.00</h3>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span>Highest Income</span>
+
+            <h3 id="highest-income">₦0.00</h3>
+
+        </div>
+
+        <div class="stat-card">
+
+            <span>Top Spending Category</span>
+
+            <h3 id="top-category">None</h3>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+        <!-- Transaction Form -->
+
+        <section class="transaction-form">
+
+            <h2>
+
+                Add Transaction
+
+            </h2>
+
+            <form id="transaction-form">
+
+                <div class="form-group">
+
+                    <label for="title">
+
+                        Title
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="Enter title"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="amount">
+
+                        Amount
+
+                    </label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Enter amount"
+                        min="0.01"
+                        step="0.01"
+                        required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="category">
+
+                        Category
+
+                    </label>
+
+                    <select id="category">
+
+                        <option>Salary</option>
+                        <option>Food</option>
+                        <option>Shopping</option>
+                        <option>Bills</option>
+                        <option>Transport</option>
+                        <option>Entertainment</option>
+                        <option>Health</option>
+                        <option>Business</option>
+                        <option>Others</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="type">
+
+                        Transaction Type
+
+                    </label>
+
+                    <select id="type">
+
+                        <option value="income">
+
+                            Income
+
+                        </option>
+
+                        <option value="expense">
+
+                            Expense
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="date">
+
+                        Date
+
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date">
+
+                </div>
+
+     <button type="submit" class="add-btn" id="submit-btn">
+
+          <i class="fa-solid fa-plus"></i>
+
+            Add Transaction
+
+     </button>
+
+            </form>
+
+        </section>
+
+        <!-- Chart -->
+         
+    <div class="charts-grid">
+        <section class="chart-section">
+
+            <h2>Financial Overview</h2>
+
+            <canvas
+                id="financeChart"
+                role="img"
+                aria-label="Financial overview chart showing income and expenses">
+
+                Financial overview chart showing income and expenses.
+
+            </canvas>
+
+        </section>
+
+        <section class="chart-section">
+
+           <h2>Expenses by Category</h2>
+
+           <canvas
+               id="categoryChart"
+               role="img"
+               aria-label="Expenses by category chart showing spending across different categories">
+
+               Expenses by category chart showing spending across different categories.
+
+          </canvas>
+
+        </section>
+
+    </div>    
+
+
+
+
+
+
+
+
+        <!-- Transactions -->
+
+    <section class="transactions" id="transactions">
+
+       <h2>Recent Transactions</h2>
+
+   <div class="transaction-header">
+
+       <!-- EXPORT CSV -->
+    <button
+        id="export-btn"
+        class="export-btn">
+
+        <i class="fa-solid fa-file-csv"></i>
+
+        Export CSV
+
+    </button>
+
+       <div class="transaction-tools">
+
+
+        <!-- Search -->
+           <input
+               type="text"
+               id="search"
+               placeholder="Search transaction..."
+               aria-label="Search transactions">
+
+
+               <!-- Filter Type -->
+           <select id="filter-type" aria-label="Filter transactions by type">
+
+               <option value="all">All Transactions</option>
+
+               <option value="income">Income</option>
+
+               <option value="expense">Expense</option>
+
+           </select>
+
+
+               <!-- Date Filter -->
+
+    <select id="date-filter" aria-label="Filter transactions by date">
+
+        <option value="all">All Time</option>
+        <option value="week">This Week</option>
+        <option value="month">This Month</option>
+        <option value="last-month">Last Month</option>
+        <option value="year">This Year</option>
+
+    </select>
+
+
+
+
+
+<select id="sort-transactions" aria-label="Sort transactions">
+
+    <option value="newest">
+        Newest First
+    </option>
+
+    <option value="oldest">
+        Oldest First
+    </option>
+
+    <option value="highest">
+        Highest Amount
+    </option>
+
+    <option value="lowest">
+        Lowest Amount
+    </option>
+
+    <option value="az">
+        A - Z
+    </option>
+
+</select>
+
+
+
+       </div>
+
+   </div>
+
+            <div
+                id="transaction-list"
+                class="transaction-list">
+
+            </div>
+
+        </section>
+
+<!-- =========================
+    SETTINGS
+========================= -->
+
+<section class="settings" id="settings">
+
+    <h2>Settings</h2>
+
+    <p class="settings-description">
+        Manage your Triumph Finance preferences and data.
+    </p>
+
+    <div class="settings-grid">
+
+        <!-- Theme -->
+<div class="settings-card appearance-setting">
+
+    <div class="settings-card-icon">
+        <i class="fa-solid fa-palette"></i>
+    </div>
+
+    <div class="settings-card-content">
+
+        <h3>Appearance</h3>
+
+        <p>
+            Switch between light and dark mode.
+        </p>
+
+    </div>
+
+    <button
+        type="button"
+        class="appearance-btn"
+        id="appearance-btn">
+
+        <i class="fa-solid fa-moon"></i>
+
+        Dark Mode
+
+    </button>
+
+</div>
+
+
+        <!-- Currency -->
+<div class="settings-card currency-setting">
+
+    <div class="settings-card-icon">
+        <i class="fa-solid fa-coins"></i>
+    </div>
+
+    <div class="settings-card-content">
+
+        <h3>Currency</h3>
+
+        <p>
+            Choose your preferred currency.
+        </p>
+
+    </div>
+
+    <select id="currency-select" class="currency-select" aria-label="Choose display currency">
+
+        <option value="NGN">
+            ₦ Nigerian Naira
+        </option>
+
+        <option value="USD">
+            $ US Dollar
+        </option>
+
+        <option value="GBP">
+            £ British Pound
+        </option>
+
+        <option value="EUR">
+            € Euro
+        </option>
+
+    </select>
+
+</div>
+
+
+        <!-- Clear Transactions -->
+<div class="settings-card danger-setting">
+
+    <div class="settings-card-icon">
+        <i class="fa-solid fa-trash"></i>
+    </div>
+
+    <div class="settings-card-content">
+
+        <h3>Clear Transactions</h3>
+
+        <p>
+            Permanently remove all transactions.
+        </p>
+
+    </div>
+
+    <button
+        type="button"
+        class="clear-btn"
+        id="clear-transactions-btn">
+
+        <i class="fa-solid fa-trash"></i>
+
+        Clear All
+
+    </button>
+
+</div>
+
+
+        <!-- Clear Budgets -->
+<div class="settings-card danger-setting">
+
+    <div class="settings-card-icon">
+        <i class="fa-solid fa-trash-can"></i>
+    </div>
+
+    <div class="settings-card-content">
+
+        <h3>Clear Budgets</h3>
+
+        <p>
+            Remove all saved monthly budgets.
+        </p>
+
+    </div>
+
+    <button
+        type="button"
+        class="clear-btn"
+        id="clear-budgets-btn">
+
+        <i class="fa-solid fa-trash"></i>
+        Clear All
+
+    </button>
+
+</div>
+
+    </div>
+
+</section>
+
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+
+            &copy; 2026 Triumph Ofuru. All Rights Reserved.
+
+        </p>
+
+    </footer>
+
+
+<!-- ======================================
+        DELETE CONFIRMATION MODAL
+====================================== -->
+
+    <div
+       class="modal"
+       id="delete-modal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="delete-modal-title"
+       aria-describedby="delete-modal-description">
+
+    <div class="modal__content">
+
+        <div class="modal__icon">
+            <i class="fa-solid fa-trash"></i>
+        </div>
+
+        <h2 id="delete-modal-title">Delete Transaction?</h2>
+
+        <p id="delete-modal-description">
+            Are you sure you want to delete this transaction?
+            This action cannot be undone.
+        </p>
+
+        <div class="modal__actions">
+
+            <button
+                type="button"
+                class="modal__cancel"
+                id="cancel-delete">
+
+                Cancel
+
+            </button>
+
+            <button
+                type="button"
+                class="modal__delete"
+                id="confirm-delete">
+
+                <i class="fa-solid fa-trash"></i>
+                Delete
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ======================================
+        EDIT BUDGET MODAL
+====================================== -->
+
+ <div
+       class="modal"
+       id="edit-budget-modal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="edit-budget-title"
+       aria-describedby="edit-budget-description">   
+
+    <div class="modal__content">
+
+        <div class="modal__icon">
+            <i class="fa-solid fa-pen"></i>
+        </div>
+
+        <h2 id="edit-budget-title">Edit Budget</h2>
+
+        <p id="edit-budget-category"></p>
+
+
+        <div class="form-group">
+
+            <label for="edit-budget-amount" id="edit-budget-description">
+                New Budget Amount
+            </label>
+
+            <input
+                type="number"
+                id="edit-budget-amount"
+                min="1"
+                step="any"
+                placeholder="Enter new budget amount"
+                required>
+
+        </div>
+
+        <div class="modal__actions">
+
+            <button
+                type="button"
+                class="modal__cancel"
+                id="cancel-edit-budget">
+
+                Cancel
+
+            </button>
+
+            <button
+                type="button"
+                class="modal__update"
+                id="confirm-edit-budget">
+
+                <i class="fa-solid fa-check"></i>
+                Update
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ======================================
+        DELETE BUDGET MODAL
+====================================== -->
+
+<div
+    class="modal"
+    id="delete-budget-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="delete-budget-title"
+    aria-describedby="delete-budget-description">
+
+    <div class="modal__content">
+
+        <div class="modal__icon">
+            <i class="fa-solid fa-trash"></i>
+        </div>
+
+        <h2 id="delete-budget-title">Delete Budget?</h2>
+
+        <p id="delete-budget-description">
+            Are you sure you want to delete this budget?
+            This action cannot be undone.
+        </p>
+
+        <div class="modal__actions">
+
+            <button
+                type="button"
+                class="modal__cancel"
+                id="cancel-delete-budget">
+
+                Cancel
+
+            </button>
+
+            <button
+                type="button"
+                class="modal__delete"
+                id="confirm-delete-budget">
+
+                <i class="fa-solid fa-trash"></i>
+                Delete
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ======================================
+        CLEAR ALL TRANSACTIONS MODAL
+====================================== -->
+
+<div
+    class="modal"
+    id="clear-transactions-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="clear-transactions-title"
+    aria-describedby="clear-transactions-description">
+
+    <div class="modal__content">
+
+        <div class="modal__icon">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+
+        <h2 id="clear-transactions-title">Clear All Transactions?</h2>
+
+        <p id="clear-transactions-description">
+            Are you sure you want to permanently delete
+            all your transactions? This action cannot be undone.
+        </p>
+
+        <div class="modal__actions">
+
+            <button
+                type="button"
+                class="modal__cancel"
+                id="cancel-clear-transactions">
+
+                Cancel
+
+            </button>
+
+            <button
+                type="button"
+                class="modal__delete"
+                id="confirm-clear-transactions">
+
+                <i class="fa-solid fa-trash"></i>
+                Clear 
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+<!-- ======================================
+        CLEAR ALL BUDGETS MODAL
+====================================== -->
+
+<div
+    class="modal"
+    id="clear-budgets-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="clear-budgets-title"
+    aria-describedby="clear-budgets-description">
+
+    <div class="modal__content">
+
+        <div class="modal__icon">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+
+        <h2 id="clear-budgets-title">Clear All Budgets?</h2>
+
+        <p id="clear-budgets-description">
+            Are you sure you want to permanently delete
+            all your saved budgets? This action cannot be undone.
+        </p>
+
+        <div class="modal__actions">
+
+            <button
+                type="button"
+                class="modal__cancel"
+                id="cancel-clear-budgets">
+
+                Cancel
+
+            </button>
+
+            <button
+                type="button"
+                class="modal__delete"
+                id="confirm-clear-budgets">
+
+                <i class="fa-solid fa-trash"></i>
+                Clear 
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- JavaScript -->
+    <script src="js/storage.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/transactions.js"></script>
+    
+    
+    <script src="js/chart.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/budget-storage.js"></script>
+    <script src="js/budget.js"></script>
+    <script src="js/export.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/statistics.js"></script>
+
+
+</body>
+</html>
+
